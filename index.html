@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Garima ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  font-family:'Playfair Display',serif;
+  background:linear-gradient(135deg,#3f111a,#6b2431,#3f111a);
+  background-size:400% 400%;
+  animation:gradientShift 22s ease infinite;
+  position:relative;
+}
+
+@keyframes gradientShift{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+/* Luxury overlays */
+body::before{
+  content:"";
+  position:absolute; inset:0;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255,215,0,0.14), transparent 45%),
+    radial-gradient(circle at 80% 25%, rgba(255,215,0,0.10), transparent 50%),
+    radial-gradient(circle at 45% 80%, rgba(255,255,255,0.05), transparent 55%);
+  pointer-events:none;
+  z-index:0;
+}
+
+body::after{
+  content:"";
+  position:absolute; inset:0;
+  background-image:repeating-linear-gradient(
+    45deg,
+    rgba(255,215,0,0.028) 0 2px,
+    transparent 2px 12px
+  );
+  opacity:0.35;
+  pointer-events:none;
+  z-index:0;
+}
+
+/* Fullscreen effects */
+#effects{
+  position:fixed;
+  inset:0;
+  z-index:1;
+  pointer-events:none;
+  overflow:hidden;
+}
+
+/* Center wrapper */
+#app{
+  position:relative;
+  z-index:2;
+  width:min(920px,92vw);
+  padding:12px;
+  border-radius:46px;
+  background:linear-gradient(270deg,gold,#ffec8b,gold);
+  background-size:400% 400%;
+  animation:glow 6s ease infinite;
+  box-shadow:0 0 60px rgba(255,215,0,0.18);
+}
+
+@keyframes glow{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+/* CARD (HEIGHT-SAFE) */
+.card{
+  width:100%;
+  background:rgba(0,0,0,0.25);
+  border-radius:36px;
+  padding: clamp(18px, 3.6vw, 46px);
+  text-align:center;
+  box-shadow:0 0 90px rgba(255,215,0,0.25);
+  transition:opacity 0.9s ease, transform 0.9s ease;
+
+  max-height: calc(100vh - 70px);
+  overflow:auto;
+}
+
+/* Nice scrollbar */
+.card::-webkit-scrollbar{width:8px}
+.card::-webkit-scrollbar-thumb{
+  background:rgba(255,215,0,0.25);
+  border-radius:20px;
+}
+.card::-webkit-scrollbar-track{background:transparent}
+
+.name{
+  font-family:'Great Vibes',cursive;
+  font-size: clamp(2.8rem, 6vw, 4.6rem);
+  margin-bottom: 6px;
+  background:linear-gradient(90deg,gold,#ffec8b,gold);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  animation:shimmer 3s infinite linear;
+}
+
+@keyframes shimmer{
+  0%{background-position:-320px}
+  100%{background-position:320px}
+}
+
+.text{
+  font-size: clamp(1.0rem, 2.2vw, 1.35rem);
+  color:#ffe8b0;
+  line-height:1.85;
+  margin: 16px auto 18px;
+  max-width: 760px;
+  text-shadow:0 0 6px rgba(0,0,0,0.45);
+}
+
+.text span{
+  background:linear-gradient(90deg,gold,#ffd700,gold);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  font-weight:700;
+}
+
+.question{
+  font-size: clamp(1.55rem, 4vw, 2.55rem);
+  color:gold;
+  margin: 8px 0 16px;
+  text-shadow:0 0 10px rgba(0,0,0,0.5);
+}
+
+.buttons{
+  position:relative;
+  display:flex;
+  gap:14px;
+  justify-content:center;
+  align-items:center;
+  flex-wrap:wrap;
+  padding-bottom: 8px;
+}
+
+button{
+  padding:16px 46px;
+  font-size:19px;
+  border-radius:60px;
+  border:none;
+  cursor:pointer;
+  font-family:'Playfair Display',serif;
+  box-shadow:0 8px 25px rgba(0,0,0,0.28);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+#yes{
+  background:linear-gradient(45deg,gold,#ffec8b);
+  color:#3f111a;
+}
+
+#yes:hover{
+  transform:scale(1.08);
+  box-shadow:0 20px 55px rgba(255,215,0,0.7);
+}
+
+#no{
+  background:white;
+  color:#3f111a;
+  position:relative;
+}
+
+/* Petals */
+.petal{
+  position:absolute;
+  width:14px;height:20px;
+  background:linear-gradient(180deg,#ff4d6d,#b3002d);
+  border-radius:50%;
+  opacity:0.9;
+  animation: fall linear infinite;
+}
+
+@keyframes fall{
+  0%{transform:translateY(-12vh) rotate(0deg)}
+  100%{transform:translateY(112vh) rotate(360deg)}
+}
+
+/* Sparkles */
+.sparkle{
+  position:absolute;
+  width:4px;height:4px;
+  background:gold;
+  border-radius:50%;
+  opacity:0.65;
+  animation: twinkle linear infinite;
+  filter: drop-shadow(0 0 10px rgba(255,215,0,0.45));
+}
+
+@keyframes twinkle{
+  0%,100%{transform:translate(0,0) scale(0.6); opacity:0.55}
+  50%{transform:translate(18px,-18px) scale(1.05); opacity:1}
+}
+
+/* Gifts & ribbons */
+.floaty{
+  position:absolute;
+  font-size:28px;
+  opacity:0.9;
+  animation: floatUp ease-in-out infinite;
+}
+
+@keyframes floatUp{
+  0%{transform:translateY(115vh) rotate(0deg)}
+  50%{transform:translateY(0vh) rotate(180deg)}
+  100%{transform:translateY(115vh) rotate(360deg)}
+}
+
+/* Confetti */
+.confetti{
+  position:absolute;
+  width:8px;height:8px;
+  opacity:0.9;
+  transform:rotate(45deg);
+  animation: confettiFall linear forwards;
+  border-radius:2px;
+}
+
+@keyframes confettiFall{
+  0%{transform:translateY(0) rotate(0deg);opacity:1}
+  100%{transform:translateY(110vh) rotate(720deg);opacity:0}
+}
+
+.fadeIn{opacity:0; animation:fadeIn 1s ease forwards}
+@keyframes fadeIn{to{opacity:1}}
+
+/* ✅ MOBILE FIX (ADDED) */
+@media (max-width: 520px){
+
+  #app{
+    width: 94vw;
+    padding: 10px;
+    border-radius: 34px;
+  }
+
+  .card{
+    border-radius: 28px;
+    padding: 18px 16px;
+    max-height: calc(100vh - 30px);
+  }
+
+  .name{
+    font-size: 2.8rem;
+  }
+
+  .text{
+    font-size: 1.02rem;
+    line-height: 1.7;
+    margin: 12px auto 14px;
+  }
+
+  .question{
+    font-size: 1.55rem;
+    margin: 8px 0 14px;
+  }
+
+  button{
+    padding: 14px 30px;
+    font-size: 17px;
+  }
+
+  .buttons{
+    gap: 12px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div id="effects"></div>
+
+<div id="app">
+  <div class="card" id="homeCard">
+    <div class="name">Garima</div>
+
+    <div class="text">
+      Hey <span>Garima</span><br><br>
+
+      I don’t know how you do it… but lately you’ve been on my mind way more than you should.<br>
+      Like the kind of thoughts that randomly make me smile for no reason.<br><br>
+
+      I really love what we have right now — the comfort, the chemistry, the little spark that keeps growing.<br>
+      And honestly… I just want an excuse to make you feel a little extra special.<br><br>
+
+      So I’m asking you something cute and real:<br><br>
+
+      <span>Will you be my Valentine?</span>
+    </div>
+
+    <div class="question">Will you be my Valentine?</div>
+
+    <div class="buttons">
+      <button id="yes">Yes</button>
+      <button id="no">No</button>
+    </div>
+  </div>
+</div>
+
+<audio id="music" loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3">
+</audio>
+
+<script>
+const effects = document.getElementById("effects");
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const music = document.getElementById("music");
+
+const sparkles = [];
+
+// Sparkles everywhere
+for(let i=0;i<220;i++){
+  const s=document.createElement("div");
+  s.className="sparkle";
+  s.style.left=Math.random()*100+"vw";
+  s.style.top=Math.random()*100+"vh";
+  s.style.animationDuration=(Math.random()*5+3)+"s";
+  s.style.opacity=(Math.random()*0.35+0.45);
+  effects.appendChild(s);
+  sparkles.push(s);
+}
+
+// Petals
+for(let i=0;i<55;i++){
+  const p=document.createElement("div");
+  p.className="petal";
+  p.style.left=Math.random()*100+"vw";
+  p.style.animationDuration=(Math.random()*3+5)+"s";
+  effects.appendChild(p);
+}
+
+// Gifts & ribbons
+const symbols=["🎁","🎀"];
+for(let i=0;i<20;i++){
+  const f=document.createElement("div");
+  f.className="floaty";
+  f.innerText=symbols[i%2];
+  f.style.left=Math.random()*100+"vw";
+  f.style.animationDuration=(Math.random()*6+6)+"s";
+  f.style.opacity=(Math.random()*0.35+0.55);
+  effects.appendChild(f);
+}
+
+// Sparkle drift (wrap around)
+setInterval(()=>{
+  sparkles.forEach(s=>{
+    const rect=s.getBoundingClientRect();
+    let x=rect.left+(Math.random()*1.1-0.55);
+    let y=rect.top+(Math.random()*1.1-0.55);
+
+    if(x<-10) x=window.innerWidth+10;
+    if(x>window.innerWidth+10) x=-10;
+    if(y<-10) y=window.innerHeight+10;
+    if(y>window.innerHeight+10) y=-10;
+
+    s.style.left=(x/window.innerWidth*100)+"vw";
+    s.style.top=(y/window.innerHeight*100)+"vh";
+  });
+},70);
+
+// NO runs away
+let noScale=1;
+function moveNo(){
+  noScale-=0.07;
+  if(noScale<0.45) noScale=0.45;
+
+  const container=document.querySelector(".buttons");
+  const box=container.getBoundingClientRect();
+
+  const randX=(Math.random()*(box.width-140))-(box.width/2-70);
+  const randY=(Math.random()*70)-35;
+
+  noBtn.style.transform=`translate(${randX}px,${randY}px) scale(${noScale})`;
+}
+noBtn.addEventListener("mouseenter", moveNo);
+noBtn.addEventListener("click", moveNo);
+
+// YES click
+yesBtn.addEventListener("click",()=>{
+  music.play().catch(()=>{});
+
+  const homeCard=document.getElementById("homeCard");
+  homeCard.style.opacity="0";
+  homeCard.style.transform="scale(0.97)";
+
+  // Confetti
+  for(let i=0;i<240;i++){
+    const c=document.createElement("div");
+    c.className="confetti";
+    c.style.left=Math.random()*100+"vw";
+    c.style.top="-10px";
+    c.style.backgroundColor=["gold","#ff4d6d","#ffb6c1"][Math.floor(Math.random()*3)];
+    c.style.animationDuration=(Math.random()*2+2)+"s";
+    effects.appendChild(c);
+    setTimeout(()=>c.remove(), 4200);
+  }
+
+  setTimeout(()=>{
+    document.getElementById("app").innerHTML=`
+      <div class="card fadeIn">
+        <div class="name">Garima ❤️</div>
+
+        <div class="text">
+          I promise no awkwardness, just fun, laughter, and tiny sparks.<br><br>
+
+          I’m looking forward to our little adventures together — discovering silly things,
+          sharing smiles, and maybe a bit of playful mischief.<br><br>
+
+          You’re amazing, Garima, and I can’t wait to see where this goes.<br><br>
+
+          Every moment with you feels special, and I hope this Valentine’s makes you smile
+          as much as you make me. ❤️
+        </div>
+
+        <div class="question">
+          Okay… now I have to make this one unforgettable.
+        </div>
+      </div>
+    `;
+  }, 950);
+});
+</script>
+
+</body>
+</html>
